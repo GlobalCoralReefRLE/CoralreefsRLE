@@ -109,6 +109,8 @@ aside{background:var(--panel);border:1px solid var(--line);border-radius:10px;di
 .ctab .cc.res{background:color-mix(in srgb,var(--chip) 55%,var(--line))}
 .ctab .lab{color:var(--muted);font-size:10.5px;line-height:1.15}
 .ctab .cc.res .lab{color:var(--ink);font-weight:600}
+.clegend{font-size:10.5px;line-height:1.3;color:var(--muted);margin-top:5px}
+.ctab .cat.mini{width:100%;max-width:30px}
 .ctab .vsep{background:var(--ink);opacity:.45;border-radius:1px;min-height:36px}
 .rbs{display:grid;gap:6px;margin-top:10px}
 .rb{background:var(--chip);border-radius:8px;padding:7px 9px}
@@ -374,7 +376,11 @@ function ppDrivers(e){const t=lo(e.pp);if(t<0||e.ppm==='DD'||e.ppm==='NE')return
   return [['A','A1'],['B','B'],['C1','C1'],['D','D1']].filter(([l,k])=>lo(e.c[k])===t).map(x=>x[0]).join(', ')}
 function critTable(e){
   const row=(k,v)=>`<div class="srow"><span class="k">${k}</span>${chip(v)} <span class="nm2">${NAME[v]||''}</span></div>`;
-  return `<div class="simple">${row('Observed change',e.ppm)}${row('Overall risk status',e.ovm)}</div>`}
+  const mini=c=>{const u=upper(c)||'';return `<span class="cat mini ${CATS.includes(u)?u:''}" style="background:${CATS.includes(u)?`var(--c-${u})`:'transparent'}" title="${NAME[u]||''}">${c||'NE'}</span>`};
+  const crit=[['A1','A1'],['A2','A2'],['B1','B1'],['B2','B2'],['C1','C1'],['C2','C2'],['D','D1'],['E','E']];
+  return `<div class="ctab" style="grid-template-columns:repeat(8,minmax(0,1fr))">${crit.map(([l,k])=>`<div class="cc"><span class="lab">${l}</span>${mini(e.c[k]||'NE')}</div>`).join('')}</div>
+  <div class="clegend">A: reduction in distribution · B: restricted distribution · C: environmental degradation · D: disruption of biotic processes · E: quantitative analysis. A1, C1: past 50 years · A2, C2: next 50 years</div>
+  <div class="simple">${row('Observed change',e.ppm)}${row('Overall risk status',e.ovm)}</div>`}
 const pop=document.getElementById('pop');
 function popHTML(e){
   return `<button class="x" aria-label="Close" onclick="closePop()">×</button>
